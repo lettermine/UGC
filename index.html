@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEHE UGC Studio — Fashion Mirror UGC</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Memuat Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #09090b;
+            color: #fafafa;
+        }
+        .glass-card {
+            background: rgba(24, 24, 27, 0.78);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .drop-zone {
+            border: 1.5px dashed rgba(255, 255, 255, 0.16);
+            transition: all 0.2s ease;
+        }
+        .drop-zone:hover {
+            border-color: #f43f5e;
+            background: rgba(244, 63, 94, 0.05);
+        }
+        .drop-zone.has-image {
+            border-style: solid;
+            border-color: rgba(244, 63, 94, 0.5);
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.55; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+        .animate-glow {
+            animation: pulseGlow 2.4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-rose-500 selection:text-white">
+
+    <!-- HEADER NAVIGASI -->
+    <header class="sticky top-0 z-40 glass-card border-b border-zinc-800/80 px-4 sm:px-6 py-3.5">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-900/30">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">HEHE UGC Studio</h1>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">Nano Banana 3 • Modest Mirror</span>
+                    </div>
+                    <p class="text-[11px] text-zinc-400">20s Twin-Scene Mirror UGC • Tripod Locked • Warm Home Lighting</p>
+                </div>
+            </div>
+
+            <!-- Step Indicator & Optional API Key -->
+            <div class="flex items-center gap-3">
+                <div class="hidden md:flex items-center gap-1.5 text-xs bg-zinc-900/90 px-3 py-1.5 rounded-full border border-zinc-800">
+                    <span id="step-badge-1" class="px-2 py-0.5 rounded-full bg-rose-600 text-white font-semibold">1. Bahan</span>
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-zinc-600"></i>
+                    <span id="step-badge-2" class="px-2 py-0.5 rounded-full text-zinc-400">2. Render</span>
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-zinc-600"></i>
+                    <span id="step-badge-3" class="px-2 py-0.5 rounded-full text-zinc-400">3. Hasil</span>
+                </div>
+
+                <div class="relative">
+                    <input type="password" id="custom-api-key" placeholder="API Key (Opsional)"
+                        class="w-36 sm:w-44 text-xs bg-zinc-900/90 border border-zinc-800 rounded-xl px-3 py-2 text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-rose-500">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- =============================================================== -->
+        <!-- SECTION 1: UNGGAH BAHAN & DETAIL PRODUK                         -->
+        <!-- =============================================================== -->
+        <section id="section-upload" class="space-y-6">
+
+            <!-- Banner Aturan Paten UGC -->
+            <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-rose-500">
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="p-2 rounded-xl bg-rose-500/10 text-rose-400 shrink-0">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold text-zinc-100">Signature Rules Aktif Otomatis</p>
+                        <p class="text-[11px] sm:text-xs text-zinc-400">Selalu berhijab & sopan • Latar depan tembok datar • Tanpa bingkai cermin • Tripod statis anti-goyang • Lampu rumah hangat lembut.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="resetStudio()" class="text-xs text-zinc-400 hover:text-white flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Semua
+                </button>
+            </div>
+
+            <!-- 4 KOLOM UNGGAH UTAMA -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
+                        <i data-lucide="layers" class="w-4 h-4 text-rose-400"></i> Bahan Utama (4 Slot)
+                    </h2>
+                    <span class="text-[11px] text-zinc-500">Format JPG / PNG / WEBP</span>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <!-- Slot 1: Foto Produk (Wajib) -->
+                    <div class="glass-card rounded-2xl p-3 flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-white">1. Foto Produk</span>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300">Wajib</span>
+                        </div>
+                        <div id="drop-product" onclick="document.getElementById('input-product').click()"
+                            class="drop-zone relative rounded-xl aspect-[3/4] flex flex-col items-center justify-center p-3 text-center cursor-pointer overflow-hidden bg-zinc-950/60">
+                            <input type="file" id="input-product" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'product')">
+                            <div id="placeholder-product" class="flex flex-col items-center gap-2">
+                                <div class="w-10 h-10 rounded-full bg-rose-500/10 text-rose-400 flex items-center justify-center">
+                                    <i data-lucide="shirt" class="w-5 h-5"></i>
+                                </div>
+                                <p class="text-xs font-medium text-zinc-300">Unggah Produk</p>
+                                <p class="text-[10px] text-zinc-500">Baju / Setelan / Dress</p>
+                            </div>
+                            <img id="preview-product" src="" alt="Preview Produk" class="hidden absolute inset-0 w-full h-full object-cover">
+                            <button type="button" id="remove-product" onclick="removeImage(event, 'product')"
+                                class="hidden absolute top-2 right-2 z-10 p-1.5 rounded-lg bg-black/75 text-white hover:bg-rose-600 transition">
+                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Slot 2: Pose Scene 1 (Opsional) -->
+                    <div class="glass-card rounded-2xl p-3 flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-white">2. Pose Scene 1</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">0–10 Detik</span>
+                        </div>
+                        <div id="drop-pose1" onclick="document.getElementById('input-pose1').click()"
+                            class="drop-zone relative rounded-xl aspect-[3/4] flex flex-col items-center justify-center p-3 text-center cursor-pointer overflow-hidden bg-zinc-950/60">
+                            <input type="file" id="input-pose1" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'pose1')">
+                            <div id="placeholder-pose1" class="flex flex-col items-center gap-2">
+                                <div class="w-10 h-10 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center">
+                                    <i data-lucide="person-standing" class="w-5 h-5"></i>
+                                </div>
+                                <p class="text-xs font-medium text-zinc-300">Referensi Pose 1</p>
+                                <p class="text-[10px] text-zinc-500">Opsional (Otomatis sopan)</p>
+                            </div>
+                            <img id="preview-pose1" src="" alt="Preview Pose 1" class="hidden absolute inset-0 w-full h-full object-cover">
+                            <button type="button" id="remove-pose1" onclick="removeImage(event, 'pose1')"
+                                class="hidden absolute top-2 right-2 z-10 p-1.5 rounded-lg bg-black/75 text-white hover:bg-rose-600 transition">
+                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Slot 3: Pose Scene 2 (Opsional) -->
+                    <div class="glass-card rounded-2xl p-3 flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-white">3. Pose Scene 2</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">10–20 Detik</span>
+                        </div>
+                        <div id="drop-pose2" onclick="document.getElementById('input-pose2').click()"
+                            class="drop-zone relative rounded-xl aspect-[3/4] flex flex-col items-center justify-center p-3 text-center cursor-pointer overflow-hidden bg-zinc-950/60">
+                            <input type="file" id="input-pose2" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'pose2')">
+                            <div id="placeholder-pose2" class="flex flex-col items-center gap-2">
+                                <div class="w-10 h-10 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center">
+                                    <i data-lucide="user-check" class="w-5 h-5"></i>
+                                </div>
+                                <p class="text-xs font-medium text-zinc-300">Referensi Pose 2</p>
+                                <p class="text-[10px] text-zinc-500">Opsional (Pose berbeda)</p>
+                            </div>
+                            <img id="preview-pose2" src="" alt="Preview Pose 2" class="hidden absolute inset-0 w-full h-full object-cover">
+                            <button type="button" id="remove-pose2" onclick="removeImage(event, 'pose2')"
+                                class="hidden absolute top-2 right-2 z-10 p-1.5 rounded-lg bg-black/75 text-white hover:bg-rose-600 transition">
+                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Slot 4: Background Tembok (Opsional) -->
+                    <div class="glass-card rounded-2xl p-3 flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-white">4. Background</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">Opsional</span>
+                        </div>
+                        <div id="drop-bg" onclick="document.getElementById('input-bg').click()"
+                            class="drop-zone relative rounded-xl aspect-[3/4] flex flex-col items-center justify-center p-3 text-center cursor-pointer overflow-hidden bg-zinc-950/60">
+                            <input type="file" id="input-bg" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'bg')">
+                            <div id="placeholder-bg" class="flex flex-col items-center gap-2">
+                                <div class="w-10 h-10 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center">
+                                    <i data-lucide="image" class="w-5 h-5"></i>
+                                </div>
+                                <p class="text-xs font-medium text-zinc-300">Tembok Ruangan</p>
+                                <p class="text-[10px] text-zinc-500">1:1 Tanpa Flip & Tanpa Cermin</p>
+                            </div>
+                            <img id="preview-bg" src="" alt="Preview Background" class="hidden absolute inset-0 w-full h-full object-cover">
+                            <button type="button" id="remove-bg" onclick="removeImage(event, 'bg')"
+                                class="hidden absolute top-2 right-2 z-10 p-1.5 rounded-lg bg-black/75 text-white hover:bg-rose-600 transition">
+                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BARIS RINGKAS: PROPERTI & AKSESORIS IDENTITAS (OPSIONAL) -->
+            <div class="glass-card rounded-2xl p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+                        <i data-lucide="briefcase" class="w-4 h-4 text-amber-400"></i> Properti & Aksesoris Identitas (Opsional)
+                    </h3>
+                    <span class="text-[11px] text-zinc-400">Kosongkan jika ingin tampilan minimalis standar</span>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- Compact Slot: HP / Case -->
+                    <div id="drop-phone" onclick="document.getElementById('input-phone').click()"
+                        class="drop-zone relative rounded-xl p-2.5 flex items-center gap-3 cursor-pointer bg-zinc-950/70">
+                        <input type="file" id="input-phone" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'phone')">
+                        <div class="relative w-12 h-12 rounded-lg bg-zinc-900 flex items-center justify-center shrink-0 overflow-hidden">
+                            <i id="placeholder-phone" data-lucide="smartphone" class="w-5 h-5 text-rose-400"></i>
+                            <img id="preview-phone" src="" alt="HP" class="hidden w-full h-full object-cover">
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-semibold text-zinc-200 truncate">HP / Case</p>
+                            <p class="text-[10px] text-zinc-500 truncate">Default: Burgundy</p>
+                        </div>
+                        <button type="button" id="remove-phone" onclick="removeImage(event, 'phone')"
+                            class="hidden p-1 rounded-md bg-zinc-800 text-zinc-300 hover:bg-rose-600 hover:text-white">
+                            <i data-lucide="x" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+
+                    <!-- Compact Slot: Tas -->
+                    <div id="drop-bag" onclick="document.getElementById('input-bag').click()"
+                        class="drop-zone relative rounded-xl p-2.5 flex items-center gap-3 cursor-pointer bg-zinc-950/70">
+                        <input type="file" id="input-bag" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'bag')">
+                        <div class="relative w-12 h-12 rounded-lg bg-zinc-900 flex items-center justify-center shrink-0 overflow-hidden">
+                            <i id="placeholder-bag" data-lucide="shopping-bag" class="w-5 h-5 text-amber-400"></i>
+                            <img id="preview-bag" src="" alt="Tas" class="hidden w-full h-full object-cover">
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-semibold text-zinc-200 truncate">Tas</p>
+                            <p class="text-[10px] text-zinc-500 truncate">Kosong = Tanpa tas</p>
+                        </div>
+                        <button type="button" id="remove-bag" onclick="removeImage(event, 'bag')"
+                            class="hidden p-1 rounded-md bg-zinc-800 text-zinc-300 hover:bg-rose-600 hover:text-white">
+                            <i data-lucide="x" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+
+                    <!-- Compact Slot: Kacamata -->
+                    <div id="drop-glasses" onclick="document.getElementById('input-glasses').click()"
+                        class="drop-zone relative rounded-xl p-2.5 flex items-center gap-3 cursor-pointer bg-zinc-950/70">
+                        <input type="file" id="input-glasses" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'glasses')">
+                        <div class="relative w-12 h-12 rounded-lg bg-zinc-900 flex items-center justify-center shrink-0 overflow-hidden">
+                            <i id="placeholder-glasses" data-lucide="glasses" class="w-5 h-5 text-sky-400"></i>
+                            <img id="preview-glasses" src="" alt="Kacamata" class="hidden w-full h-full object-cover">
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-semibold text-zinc-200 truncate">Kacamata</p>
+                            <p class="text-[10px] text-zinc-500 truncate">Di atas hijab</p>
+                        </div>
+                        <button type="button" id="remove-glasses" onclick="removeImage(event, 'glasses')"
+                            class="hidden p-1 rounded-md bg-zinc-800 text-zinc-300 hover:bg-rose-600 hover:text-white">
+                            <i data-lucide="x" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+
+                    <!-- Compact Slot: Sepatu / Heels -->
+                    <div id="drop-shoes" onclick="document.getElementById('input-shoes').click()"
+                        class="drop-zone relative rounded-xl p-2.5 flex items-center gap-3 cursor-pointer bg-zinc-950/70">
+                        <input type="file" id="input-shoes" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'shoes')">
+                        <div class="relative w-12 h-12 rounded-lg bg-zinc-900 flex items-center justify-center shrink-0 overflow-hidden">
+                            <i id="placeholder-shoes" data-lucide="footprints" class="w-5 h-5 text-emerald-400"></i>
+                            <img id="preview-shoes" src="" alt="Sepatu" class="hidden w-full h-full object-cover">
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-semibold text-zinc-200 truncate">Sepatu / Heels</p>
+                            <p class="text-[10px] text-zinc-500 truncate">Default: Netral polos</p>
+                        </div>
+                        <button type="button" id="remove-shoes" onclick="removeImage(event, 'shoes')"
+                            class="hidden p-1 rounded-md bg-zinc-800 text-zinc-300 hover:bg-rose-600 hover:text-white">
+                            <i data-lucide="x" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KARTU DETAIL PRODUK & TOMBOL GENERATE -->
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4 text-rose-400"></i> Detail Produk Fashion
+                    </h3>
+                    <span id="ai-scan-badge" class="hidden text-[11px] font-medium text-emerald-400 flex items-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Terdeteksi Otomatis oleh AI
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-400 mb-1.5">Nama Produk</label>
+                        <input type="text" id="product-name" placeholder="Contoh: Setelan Knit Cream & Celana Jeans"
+                            class="w-full rounded-xl bg-zinc-950/80 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-medium text-zinc-400 mb-1.5">Deskripsi Bahan, Warna & Detail Potongan</label>
+                        <input type="text" id="product-desc" placeholder="Otomatis terisi saat foto produk diunggah, atau ketik manual..."
+                            class="w-full rounded-xl bg-zinc-950/80 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500">
+                    </div>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-zinc-800/80">
+                    <p class="text-xs text-zinc-400">
+                        Menghasilkan <strong class="text-zinc-200">2 First Frame (9:16)</strong> + <strong class="text-zinc-200">2 Prompt Video 10 Detik</strong> (Tripod Statis, Tanpa Suara).
+                    </p>
+                    <button type="button" onclick="generateHeheUGC()"
+                        class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white font-bold text-sm shadow-lg shadow-rose-900/30 flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i data-lucide="wand-2" class="w-4 h-4"></i> Generate 2 Scene UGC Sekarang
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION 2: LOADING / PROSES RENDERING                           -->
+        <!-- =============================================================== -->
+        <section id="section-loading" class="hidden py-16">
+            <div class="max-w-md mx-auto glass-card rounded-3xl p-8 text-center space-y-5">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-rose-600 to-amber-500 flex items-center justify-center shadow-xl shadow-rose-900/40 animate-glow">
+                    <i data-lucide="sparkles" class="w-8 h-8 text-white"></i>
+                </div>
+                <div class="space-y-2">
+                    <h2 class="text-lg font-bold text-white">Meracik Studio Mirror UGC...</h2>
+                    <p id="loading-status-text" class="text-xs sm:text-sm text-zinc-400">Menganalisa pose & mengunci aturan modest hijab + lampu rumah hangat...</p>
+                </div>
+                <div class="w-full bg-zinc-900 rounded-full h-2 overflow-hidden">
+                    <div id="loading-progress-bar" class="bg-gradient-to-r from-rose-500 to-amber-400 h-full w-1/4 transition-all duration-500"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION 3: HASIL 2 SCENE (FIRST FRAME + MOTION PROMPT)          -->
+        <!-- =============================================================== -->
+        <section id="section-results" class="hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white">Hasil Studio UGC (Total 20 Detik)</h2>
+                    <p class="text-xs text-zinc-400">Gabungkan klip Scene 1 (0–10s) dan Scene 2 (10–20s) untuk video fashion showcase yang mulus.</p>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="backToEdit()" class="px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 transition">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Ubah Bahan
+                    </button>
+                    <button type="button" onclick="generateHeheUGC()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white flex items-center gap-1.5 shadow-md transition">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Regenerate Ulang
+                    </button>
+                </div>
+            </div>
+
+            <!-- GRID 2 SCENE -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <!-- KARTU SCENE 1 -->
+                <div class="glass-card rounded-3xl p-5 space-y-4 flex flex-col">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">SCENE 1</span>
+                            <span class="text-xs font-semibold text-zinc-300">00:00 – 00:10 (10 Detik)</span>
+                        </div>
+                        <a id="download-scene1-btn" href="#" download="HEHE-UGC-Scene1-Frame.png"
+                            class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-white flex items-center gap-1.5 transition">
+                            <i data-lucide="download" class="w-3.5 h-3.5 text-rose-400"></i> Unduh Frame 1
+                        </a>
+                    </div>
+
+                    <div class="relative rounded-2xl overflow-hidden bg-zinc-950 aspect-[9/16] max-h-[520px] mx-auto w-full border border-zinc-800">
+                        <img id="result-img-scene1" src="" alt="First Frame Scene 1" class="w-full h-full object-contain">
+                    </div>
+
+                    <div class="space-y-2 pt-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
+                                <i data-lucide="video" class="w-3.5 h-3.5 text-amber-400"></i> Prompt Video Scene 1 (Silent • Tripod Lock)
+                            </span>
+                            <button type="button" onclick="copyPromptText('prompt-scene1-text')"
+                                class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] font-semibold text-zinc-200 flex items-center gap-1 transition">
+                                <i data-lucide="copy" class="w-3 h-3"></i> Salin Prompt
+                            </button>
+                        </div>
+                        <textarea id="prompt-scene1-text" rows="5" readonly
+                            class="w-full rounded-xl bg-zinc-950/90 border border-zinc-800 p-3 text-xs text-zinc-300 leading-relaxed focus:outline-none"></textarea>
+                    </div>
+                </div>
+
+                <!-- KARTU SCENE 2 -->
+                <div class="glass-card rounded-3xl p-5 space-y-4 flex flex-col">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">SCENE 2</span>
+                            <span class="text-xs font-semibold text-zinc-300">00:10 – 00:20 (10 Detik)</span>
+                        </div>
+                        <a id="download-scene2-btn" href="#" download="HEHE-UGC-Scene2-Frame.png"
+                            class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-white flex items-center gap-1.5 transition">
+                            <i data-lucide="download" class="w-3.5 h-3.5 text-amber-400"></i> Unduh Frame 2
+                        </a>
+                    </div>
+
+                    <div class="relative rounded-2xl overflow-hidden bg-zinc-950 aspect-[9/16] max-h-[520px] mx-auto w-full border border-zinc-800">
+                        <img id="result-img-scene2" src="" alt="First Frame Scene 2" class="w-full h-full object-contain">
+                    </div>
+
+                    <div class="space-y-2 pt-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
+                                <i data-lucide="video" class="w-3.5 h-3.5 text-amber-400"></i> Prompt Video Scene 2 (Silent • Tripod Lock)
+                            </span>
+                            <button type="button" onclick="copyPromptText('prompt-scene2-text')"
+                                class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] font-semibold text-zinc-200 flex items-center gap-1 transition">
+                                <i data-lucide="copy" class="w-3 h-3"></i> Salin Prompt
+                            </button>
+                        </div>
+                        <textarea id="prompt-scene2-text" rows="5" readonly
+                            class="w-full rounded-xl bg-zinc-950/90 border border-zinc-800 p-3 text-xs text-zinc-300 leading-relaxed focus:outline-none"></textarea>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-card border border-zinc-700 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs font-medium text-white">
+            <i data-lucide="info" class="w-4 h-4 text-rose-400 shrink-0"></i>
+            <span id="toast-message">Notifikasi</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // INISIALISASI STATE GLOBAL, ICON & API KEY HELPER
+        // =========================================================================
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+        const uploadedAssets = {
+            product: null,
+            pose1: null,
+            pose2: null,
+            bg: null,
+            phone: null,
+            bag: null,
+            glasses: null,
+            shoes: null
+        };
+
+        function getApiKey() {
+            const customInput = document.getElementById('custom-api-key');
+            return customInput && customInput.value.trim() ? customInput.value.trim() : "";
+        }
+
+        // =========================================================================
+        // HELPER KOMPRESI GAMBAR & RENDER GAMBAR MULTI-ENDPOINT
+        // =========================================================================
+        function compressImageDataUrl(dataUrl, maxDim = 1024, quality = 0.85) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    let { width, height } = img;
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    const compressed = canvas.toDataURL('image/jpeg', quality);
+                    resolve({
+                        mimeType: 'image/jpeg',
+                        base64: compressed.split(',')[1]
+                    });
+                };
+                img.onerror = () => {
+                    resolve({
+                        mimeType: 'image/jpeg',
+                        base64: dataUrl.split(',')[1]
+                    });
+                };
+                img.src = dataUrl;
+            });
+        }
+
+        async function renderStudioImage(parts) {
+            const apiKey = getApiKey();
+            const keyQuery = `?key=${encodeURIComponent(apiKey)}`;
+
+            // Kompres gambar referensi di dalam parts agar ringan & stabil di proxy sandbox
+            const optimizedParts = [];
+            for (const part of parts) {
+                if (part.inlineData && part.inlineData.data) {
+                    const fullUrl = `data:${part.inlineData.mimeType || 'image/jpeg'};base64,${part.inlineData.data}`;
+                    const compressed = await compressImageDataUrl(fullUrl, 960, 0.84);
+                    optimizedParts.push({
+                        inlineData: {
+                            mimeType: compressed.mimeType,
+                            data: compressed.base64
+                        }
+                    });
+                } else {
+                    optimizedParts.push(part);
+                }
+            }
+
+            const candidateModels = [
+                'gemini-3.1-flash-image',
+                'gemini-3.1-flash-image-preview',
+                'gemini-2.5-flash-image-preview',
+                'gemini-2.5-flash-image'
+            ];
+
+            let lastErrMsg = "HTTP 401";
+
+            for (const modelName of candidateModels) {
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent${keyQuery}`;
+                try {
+                    const res = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: optimizedParts }]
+                        })
+                    });
+
+                    if (res.ok) {
+                        const data = await res.json();
+                        const candidateParts = data?.candidates?.[0]?.content?.parts || [];
+                        const imgPart = candidateParts.find(p => p.inlineData && p.inlineData.data);
+                        if (imgPart) {
+                            return {
+                                mimeType: imgPart.inlineData.mimeType || 'image/png',
+                                base64: imgPart.inlineData.data
+                            };
+                        }
+                        lastErrMsg = `Model ${modelName} tidak mengembalikan gambar.`;
+                    } else {
+                        const errText = await res.text();
+                        lastErrMsg = `HTTP ${res.status} (${modelName}): ${errText.slice(0, 100)}`;
+                    }
+                } catch (e) {
+                    lastErrMsg = e.message;
+                }
+            }
+
+            // Fallback terakhir ke Imagen 3 jika seluruh endpoint Gemini image ditolak
+            const textOnlyPrompt = optimizedParts.filter(p => p.text).map(p => p.text).join("\n");
+            const imagenEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict${keyQuery}`;
+            const fallbackRes = await fetch(imagenEndpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    instances: [{ prompt: textOnlyPrompt }],
+                    parameters: { sampleCount: 1, aspectRatio: "9:16" }
+                })
+            });
+
+            if (fallbackRes.ok) {
+                const fallbackData = await fallbackRes.json();
+                const b64 = fallbackData?.predictions?.[0]?.bytesBase64Encoded;
+                if (b64) return { mimeType: 'image/png', base64: b64 };
+            }
+
+            throw new Error(`Gagal merender gambar (${lastErrMsg}). Jika memakai di luar preview, isi Gemini API Key di kanan atas.`);
+        }
+
+        // =========================================================================
+        // MANAJEMEN UNGGAH GAMBAR & AUTO-ANALISA PRODUK
+        // =========================================================================
+        function handleImageUpload(event, key) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async function (e) {
+                const dataUrl = e.target.result;
+                const base64Data = dataUrl.split(',')[1];
+                const mimeType = file.type || 'image/jpeg';
+
+                uploadedAssets[key] = {
+                    base64: base64Data,
+                    mimeType: mimeType,
+                    dataUrl: dataUrl
+                };
+
+                const previewEl = document.getElementById(`preview-${key}`);
+                const placeholderEl = document.getElementById(`placeholder-${key}`);
+                const removeBtn = document.getElementById(`remove-${key}`);
+                const dropZone = document.getElementById(`drop-${key}`);
+
+                if (previewEl) {
+                    previewEl.src = dataUrl;
+                    previewEl.classList.remove('hidden');
+                }
+                if (placeholderEl) placeholderEl.classList.add('hidden');
+                if (removeBtn) removeBtn.classList.remove('hidden');
+                if (dropZone) dropZone.classList.add('has-image');
+
+                if (key === 'product') {
+                    await analyzeProductImage(base64Data, mimeType);
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeImage(event, key) {
+            if (event) event.stopPropagation();
+            uploadedAssets[key] = null;
+
+            const inputEl = document.getElementById(`input-${key}`);
+            const previewEl = document.getElementById(`preview-${key}`);
+            const placeholderEl = document.getElementById(`placeholder-${key}`);
+            const removeBtn = document.getElementById(`remove-${key}`);
+            const dropZone = document.getElementById(`drop-${key}`);
+
+            if (inputEl) inputEl.value = '';
+            if (previewEl) {
+                previewEl.src = '';
+                previewEl.classList.add('hidden');
+            }
+            if (placeholderEl) placeholderEl.classList.remove('hidden');
+            if (removeBtn) removeBtn.classList.add('hidden');
+            if (dropZone) dropZone.classList.remove('has-image');
+        }
+
+        async function analyzeProductImage(base64Data, mimeType) {
+            const nameInput = document.getElementById('product-name');
+            const descInput = document.getElementById('product-desc');
+            const scanBadge = document.getElementById('ai-scan-badge');
+
+            try {
+                if (descInput && !descInput.value.trim()) {
+                    descInput.placeholder = "AI sedang membaca detail bahan & warna produk...";
+                }
+
+                const apiKey = getApiKey();
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+                const payload = {
+                    contents: [{
+                        parts: [
+                            {
+                                text: "Analisa gambar produk fashion ini untuk kebutuhan katalog UGC modest fashion Indonesia. Jawab HANYA format JSON valid tanpa markdown dengan 2 field: {\"name\": \"nama singkat produk dalam Bahasa Indonesia\", \"desc\": \"deskripsi detail warna, tekstur bahan, motif, dan potongan busana dalam Bahasa Indonesia\"}. Pastikan deskripsi sopan."
+                            },
+                            { inlineData: { mimeType: mimeType, data: base64Data } }
+                        ]
+                    }],
+                    generationConfig: {
+                        responseMimeType: "application/json"
+                    }
+                };
+
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) return;
+                const data = await response.json();
+                const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!rawText) return;
+
+                const parsed = JSON.parse(rawText);
+                if (parsed.name && nameInput && !nameInput.value.trim()) {
+                    nameInput.value = parsed.name;
+                }
+                if (parsed.desc && descInput) {
+                    descInput.value = parsed.desc;
+                }
+                if (scanBadge) scanBadge.classList.remove('hidden');
+            } catch (err) {
+                console.warn("Auto-analisa produk dilewati:", err);
+            }
+        }
+
+        // =========================================================================
+        // PEMBENTUK MULTI-REFERENSI GAMBAR (SCENE 1 & SCENE 2)
+        // =========================================================================
+        function buildMirrorFrameParts(sceneNumber, poseAsset, poseDescription, productName, productDesc) {
+            const parts = [];
+            const refMapLines = [];
+            let imgIndex = 1;
+
+            // 1. Produk Fashion Utama
+            refMapLines.push("- IMAGE " + imgIndex + " (MAIN FASHION PRODUCT): Dress the model in this exact garment (" + productName + " - " + productDesc + "), adapted to be 100% modest and hijab-friendly with full sleeves/modest coverage while preserving exact fabric, color, cut, and details.");
+            parts.push({ inlineData: { mimeType: uploadedAssets.product.mimeType, data: uploadedAssets.product.base64 } });
+            imgIndex++;
+
+            let personaRule = "Consistent signature creator persona: a 23-year-old Indonesian woman (~160cm natural proportions, ~20% headroom above head) with warm ivory-beige skin tone, soft oval jawline and chin, slender shoulders, wearing a neat, matching chiffon/pashmina hijab framing her face smoothly.";
+
+            // 2. Referensi Pose (Scene 1 atau Scene 2)
+            if (poseAsset) {
+                refMapLines.push("- IMAGE " + imgIndex + " (POSE & BODY ANGLE REFERENCE FOR SCENE " + sceneNumber + "): Replicate the exact body tilt/angle (3/4 turn vs front-facing), stance/leg spacing or knee bend, hip angle, and free-hand gesture from this reference (" + poseDescription + "). Convert into a real modest hijab-wearing Indonesian woman—DO NOT copy cartoon/anime style, exposed skin, or uncovered hair/ponytail.");
+                parts.push({ inlineData: { mimeType: poseAsset.mimeType, data: poseAsset.base64 } });
+                imgIndex++;
+            } else {
+                const defaultPose = sceneNumber === 1
+                    ? "standing naturally facing forward with a gentle hip tilt, weight shifted softly onto one leg, free hand relaxed gently near her pocket/thigh."
+                    : "standing in a graceful 3/4 angled stance, one knee slightly bent forward, free hand lightly touching the fabric near her waist/sleeve.";
+                refMapLines.push("- POSE FOR SCENE " + sceneNumber + ": Model is " + defaultPose);
+            }
+
+            // 3. Referensi Background Tembok
+            let bgRule = "";
+            if (uploadedAssets.bg) {
+                refMapLines.push("- IMAGE " + imgIndex + " (EXACT WALL ROOM BACKGROUND): Use this exact background room 1:1 as the full-bleed backdrop. DO NOT horizontally flip or mirror-invert the left/right layout. DO NOT add any mirror frame borders, extra lamps, or new furniture.");
+                parts.push({ inlineData: { mimeType: uploadedAssets.bg.mimeType, data: uploadedAssets.bg.base64 } });
+                imgIndex++;
+                bgRule = "Keep the background wall, curtains, wood panels, and floor 100% identical in orientation and color to the background reference image.";
+            } else {
+                bgRule = "Clean minimalist Indonesian home interior with a flat matte warm-beige/light-grey wall directly behind the model and neutral wooden flooring.";
+            }
+
+            // 4. Referensi HP / Case
+            let phoneRule = "";
+            if (uploadedAssets.phone) {
+                refMapLines.push("- IMAGE " + imgIndex + " (SMARTPHONE & CASE REFERENCE): The model holds this exact smartphone/case vertically in front of the center of her face.");
+                parts.push({ inlineData: { mimeType: uploadedAssets.phone.mimeType, data: uploadedAssets.phone.base64 } });
+                imgIndex++;
+                phoneRule = "Holding the exact reference smartphone vertically in one steady hand covering the center of her face (eyes/nose), leaving her neat hijab framing and soft jawline visible.";
+            } else {
+                phoneRule = "Holding a sleek, unbranded matte burgundy smartphone (no logos) vertically in one steady hand covering the center of her face (eyes/nose), leaving her neat hijab framing and soft jawline visible.";
+            }
+
+            // 5. Referensi Tas (Opsional)
+            let bagRule = "";
+            if (uploadedAssets.bag) {
+                refMapLines.push("- IMAGE " + imgIndex + " (HANDBAG REFERENCE): The model wears/carries this exact bag naturally on her shoulder or forearm.");
+                parts.push({ inlineData: { mimeType: uploadedAssets.bag.mimeType, data: uploadedAssets.bag.base64 } });
+                imgIndex++;
+                bagRule = "Carrying the exact reference bag naturally.";
+            } else {
+                bagRule = "No handbag or purse (minimalist clean look).";
+            }
+
+            // 6. Referensi Kacamata (Opsional)
+            let glassesRule = "";
+            if (uploadedAssets.glasses) {
+                refMapLines.push("- IMAGE " + imgIndex + " (SUNGLASSES/GLASSES REFERENCE): Place these exact glasses resting neatly on top of her hijab.");
+                parts.push({ inlineData: { mimeType: uploadedAssets.glasses.mimeType, data: uploadedAssets.glasses.base64 } });
+                imgIndex++;
+                glassesRule = "Wearing the exact reference glasses resting neatly on top of her hijab.";
+            } else {
+                glassesRule = "No sunglasses or eyewear.";
+            }
+
+            // 7. Referensi Sepatu / Heels (Opsional)
+            let shoesRule = "";
+            if (uploadedAssets.shoes) {
+                refMapLines.push("- IMAGE " + imgIndex + " (FOOTWEAR REFERENCE): The model wears these exact shoes/heels.");
+                parts.push({ inlineData: { mimeType: uploadedAssets.shoes.mimeType, data: uploadedAssets.shoes.base64 } });
+                imgIndex++;
+                shoesRule = "Wearing the exact reference footwear.";
+            } else {
+                shoesRule = "Wearing simple, clean, neutral-toned flat shoes or low heels matching the outfit.";
+            }
+
+            const masterPrompt = [
+                "Generate an ultra-realistic, candid full-body smartphone mirror-style fashion photograph (vertical 9:16 aspect ratio) for Indonesian modest fashion UGC (Scene " + sceneNumber + ").",
+                "",
+                "REFERENCE IMAGE MAPPING:",
+                refMapLines.join("\n"),
+                "",
+                "STRICT SIGNATURE RULES (MANDATORY):",
+                "1. MODEST HIJAB FASHION: " + personaRule + " All clothing must cover arms and legs modestly.",
+                "2. FLAT WALL BACKDROP & INVISIBLE MIRROR: The model stands directly in front of the flat room wall. NO mirror frame, glass edge, or reflection border may appear anywhere in the image—shoot as a clean, full-bleed frame. " + bgRule,
+                "3. PHONE & ACCESSORIES: " + phoneRule + " " + bagRule + " " + glassesRule + " " + shoesRule,
+                "4. FULLY DIFFUSED AMBIENT HOUSEHOLD LIGHTING (LOW-CONTRAST, NO DIRECTIONAL SPOTLIGHT): Illuminated strictly by even, omnidirectional ambient room lighting (~3800K neutral-warm home ambience, gentle creamy highlight roll-off so white/light fabrics never look harsh or blown-out). Instead of a sharp directional side shadow, create a broad, softly diffused ambient occlusion shadow that wraps evenly behind her shoulders, torso, and legs onto the wall—wide, misty, low-contrast, and seamlessly blended like a real smartphone indoor photo.",
+                "5. AUTHENTIC SMARTPHONE CAMERA QUALITY: Soft natural indoor smartphone photo texture, gentle dynamic range, realistic fabric folds, accurate human proportions (~7.5 heads tall with ~20% headroom at the top of the frame)."
+            ].join("\n");
+
+            parts.push({ text: masterPrompt });
+            return parts;
+        }
+
+        // =========================================================================
+        // FUNGSI UTAMA GENERATE 2 SCENE UGC
+        // =========================================================================
+        async function generateHeheUGC() {
+            if (!uploadedAssets.product) {
+                showToast("Silakan unggah 1. Foto Produk terlebih dahulu!");
+                return;
+            }
+
+            const productName = document.getElementById('product-name')?.value?.trim() || "Busana Modest Fashion";
+            const productDesc = document.getElementById('product-desc')?.value?.trim() || "Potongan sopan, bahan jatuh lembut, warna natural elegan";
+
+            // Pindah ke tampilan loading
+            document.getElementById('section-upload').classList.add('hidden');
+            document.getElementById('section-results').classList.add('hidden');
+            document.getElementById('section-loading').classList.remove('hidden');
+            updateStepIndicator(2);
+
+            const statusEl = document.getElementById('loading-status-text');
+            const progressEl = document.getElementById('loading-progress-bar');
+
+            try {
+                const apiKey = getApiKey();
+                const textEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+                // TAHAP 1: Analisa Pose 1 & Pose 2 + Buat 2 Prompt Video 10 Detik (Tripod Lock, Silent)
+                if (statusEl) statusEl.textContent = "Tahap 1/3: Menganalisa perbedaan Pose 1 & Pose 2 serta merancang gerakan video tripod statis...";
+                if (progressEl) progressEl.style.width = "30%";
+
+                const plannerParts = [
+                    {
+                        text: [
+                            "You are an expert Indonesian modest fashion UGC director.",
+                            "Product: " + productName + " (" + productDesc + ").",
+                            "Task: Analyze the uploaded pose references (if provided) and generate a JSON object with 4 fields:",
+                            "1. \"pose1Desc\": Detailed English anatomical posture description for Scene 1 (body angle front vs 3/4 turn, leg stance/knee bend, free-hand gesture). Note: Convert into a modest hijab-wearing posture.",
+                            "2. \"pose2Desc\": Detailed English anatomical posture description for Scene 2, clearly distinct from Scene 1 (different torso angle, leg weight shift, or free-hand placement).",
+                            "3. \"videoPrompt1\": 10-second silent video motion prompt starting from Scene 1 First Frame. MUST strictly enforce: locked-off static tripod camera shot (zero camera shake, zero handheld sway), phone-holding hand stays rock-steady and completely motionless like on a tripod covering center of face, subtle graceful body weight shift and soft fabric sway showing outfit drape, even omnidirectional diffused ambient home lighting, no audio/silent.",
+                            "4. \"videoPrompt2\": 10-second silent video motion prompt starting from Scene 2 First Frame. MUST strictly enforce: locked-off static tripod camera shot (zero camera shake), phone-holding hand stays rock-steady and completely motionless covering center of face, gentle torso turn or soft adjustment of sleeve/skirt drape matching Pose 2, even omnidirectional diffused ambient home lighting, no audio/silent.",
+                            "Return ONLY valid JSON without markdown."
+                        ].join("\n")
+                    }
+                ];
+
+                if (uploadedAssets.pose1) {
+                    plannerParts.push({ text: "Reference Image for Pose Scene 1:" });
+                    plannerParts.push({ inlineData: { mimeType: uploadedAssets.pose1.mimeType, data: uploadedAssets.pose1.base64 } });
+                }
+                if (uploadedAssets.pose2) {
+                    plannerParts.push({ text: "Reference Image for Pose Scene 2:" });
+                    plannerParts.push({ inlineData: { mimeType: uploadedAssets.pose2.mimeType, data: uploadedAssets.pose2.base64 } });
+                }
+
+                let pose1Desc = "standing gracefully facing forward with a soft hip tilt and free hand resting gently near her waist/pocket";
+                let pose2Desc = "standing in a relaxed 3/4 angled stance with one knee slightly bent and free hand lightly touching the fabric drape";
+                let videoPrompt1 = "Locked-off static tripod shot, 9:16 vertical, silent. A modest Indonesian woman in a neat hijab holds her burgundy phone rock-steady and completely motionless in front of the center of her face (zero hand jitter, zero camera shake). She performs a slow, graceful body weight shift and gentle torso sway in front of the flat room wall under even diffused ambient home lighting, showcasing the soft drape and texture of " + productName + ".";
+                let videoPrompt2 = "Locked-off static tripod shot, 9:16 vertical, silent. From her angled 3/4 stance, the modest hijab-wearing woman keeps her phone-holding hand completely locked and motionless in front of her face (zero camera movement). With her free hand, she gently smooths the fabric of " + productName + " while subtly shifting her posture so the garment flows naturally under soft, even diffused indoor home lighting.";
+
+                try {
+                    const planRes = await fetch(textEndpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: plannerParts }],
+                            generationConfig: { responseMimeType: "application/json" }
+                        })
+                    });
+                    if (planRes.ok) {
+                        const planData = await planRes.json();
+                        const planText = planData?.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (planText) {
+                            const parsedPlan = JSON.parse(planText);
+                            if (parsedPlan.pose1Desc) pose1Desc = parsedPlan.pose1Desc;
+                            if (parsedPlan.pose2Desc) pose2Desc = parsedPlan.pose2Desc;
+                            if (parsedPlan.videoPrompt1) videoPrompt1 = parsedPlan.videoPrompt1;
+                            if (parsedPlan.videoPrompt2) videoPrompt2 = parsedPlan.videoPrompt2;
+                        }
+                    }
+                } catch (planErr) {
+                    console.warn("Menggunakan fallback deskripsi pose & video:", planErr);
+                }
+
+                // TAHAP 2: Render First Frame Scene 1
+                if (statusEl) statusEl.textContent = "Tahap 2/3: Merender First Frame Scene 1 (Lampu rumah lembut & latar tembok 1:1)...";
+                if (progressEl) progressEl.style.width = "60%";
+
+                const scene1Parts = buildMirrorFrameParts(1, uploadedAssets.pose1, pose1Desc, productName, productDesc);
+                const img1Result = await renderStudioImage(scene1Parts);
+                const img1DataUrl = `data:${img1Result.mimeType};base64,${img1Result.base64}`;
+
+                // TAHAP 3: Render First Frame Scene 2 (Sequential Pose Transfer dari Scene 1 agar ruangan & outfit 100% kembar)
+                if (statusEl) statusEl.textContent = "Tahap 3/3: Merender First Frame Scene 2 (Transfer pose baru dengan latar & outfit identik)...";
+                if (progressEl) progressEl.style.width = "88%";
+
+                const scene2TransferParts = [
+                    { inlineData: { mimeType: img1Result.mimeType, data: img1Result.base64 } }
+                ];
+
+                let transferPromptLines = [
+                    "Edit IMAGE 1 (the Scene 1 modest hijab fashion photo) to create Scene 2 (9:16 vertical aspect ratio) with a CLEARLY DIFFERENT BODY POSE while keeping the exact same person, outfit, accessories, room background, and lighting 100% identical.",
+                    "- IMAGE 1 (BASE IDENTITY, OUTFIT & ROOM LOCK): Keep the exact same Indonesian woman, exact same hijab color and wrap style, exact same outfit (" + productName + "), exact same smartphone/case covering the center of her face, exact same accessories, exact same flat wall room background (zero horizontal flip, zero mirror frame borders), and the exact same omnidirectional diffused ambient home lighting with broad soft wall shadow.",
+                ];
+
+                if (uploadedAssets.pose2) {
+                    scene2TransferParts.push({ inlineData: { mimeType: uploadedAssets.pose2.mimeType, data: uploadedAssets.pose2.base64 } });
+                    transferPromptLines.push("- IMAGE 2 (NEW POSE TARGET FOR SCENE 2): Change ONLY the model's body angle/turn (3/4 angle vs front-facing), leg position/knee bend, and free-arm/hand placement to match IMAGE 2 (" + pose2Desc + "). Keep her fully dressed in the modest hijab outfit from IMAGE 1 (do NOT copy cartoon style or uncovered skin/hair from IMAGE 2).");
+                } else {
+                    transferPromptLines.push("- NEW POSE TARGET FOR SCENE 2: Change her posture clearly from Scene 1 into " + pose2Desc + " while keeping her phone-holding hand steady in front of the center of her face.");
+                }
+
+                scene2TransferParts.push({ text: transferPromptLines.join("\n") });
+                const img2Result = await renderStudioImage(scene2TransferParts);
+                const img2DataUrl = `data:${img2Result.mimeType};base64,${img2Result.base64}`;
+
+                // Tampilkan hasil ke UI
+                if (progressEl) progressEl.style.width = "100%";
+
+                const resImg1 = document.getElementById('result-img-scene1');
+                const resImg2 = document.getElementById('result-img-scene2');
+                const dlBtn1 = document.getElementById('download-scene1-btn');
+                const dlBtn2 = document.getElementById('download-scene2-btn');
+                const promptBox1 = document.getElementById('prompt-scene1-text');
+                const promptBox2 = document.getElementById('prompt-scene2-text');
+
+                if (resImg1) resImg1.src = img1DataUrl;
+                if (resImg2) resImg2.src = img2DataUrl;
+                if (dlBtn1) dlBtn1.href = img1DataUrl;
+                if (dlBtn2) dlBtn2.href = img2DataUrl;
+                if (promptBox1) promptBox1.value = videoPrompt1;
+                if (promptBox2) promptBox2.value = videoPrompt2;
+
+                document.getElementById('section-loading').classList.add('hidden');
+                document.getElementById('section-results').classList.remove('hidden');
+                updateStepIndicator(3);
+                showToast("Berhasil! 2 First Frame & 2 Prompt Video 10s siap digunakan.");
+
+            } catch (err) {
+                console.error("Error generateHeheUGC:", err);
+                document.getElementById('section-loading').classList.add('hidden');
+                document.getElementById('section-upload').classList.remove('hidden');
+                updateStepIndicator(1);
+                showToast("Terjadi kendala: " + (err.message || "Gagal memproses gambar."));
+            }
+        }
+
+        // =========================================================================
+        // UTILITAS NAVIGASI, CLIPBOARD & NOTIFIKASI
+        // =========================================================================
+        function updateStepIndicator(step) {
+            for (let i = 1; i <= 3; i++) {
+                const badge = document.getElementById(`step-badge-${i}`);
+                if (!badge) continue;
+                if (i === step) {
+                    badge.className = "px-2 py-0.5 rounded-full bg-rose-600 text-white font-semibold";
+                } else {
+                    badge.className = "px-2 py-0.5 rounded-full text-zinc-400";
+                }
+            }
+        }
+
+        function backToEdit() {
+            document.getElementById('section-results').classList.add('hidden');
+            document.getElementById('section-loading').classList.add('hidden');
+            document.getElementById('section-upload').classList.remove('hidden');
+            updateStepIndicator(1);
+        }
+
+        function resetStudio() {
+            const keys = ['product', 'pose1', 'pose2', 'bg', 'phone', 'bag', 'glasses', 'shoes'];
+            keys.forEach(k => removeImage(null, k));
+
+            const nameEl = document.getElementById('product-name');
+            const descEl = document.getElementById('product-desc');
+            const badgeEl = document.getElementById('ai-scan-badge');
+            if (nameEl) nameEl.value = '';
+            if (descEl) {
+                descEl.value = '';
+                descEl.placeholder = "Otomatis terisi saat foto produk diunggah, atau ketik manual...";
+            }
+            if (badgeEl) badgeEl.classList.add('hidden');
+
+            backToEdit();
+            showToast("Semua bahan telah direset.");
+        }
+
+        function copyPromptText(elementId) {
+            const textarea = document.getElementById(elementId);
+            if (!textarea) return;
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast("Prompt berhasil disalin ke clipboard!");
+            } catch (err) {
+                showToast("Gagal menyalin teks, silakan salin manual.");
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-message');
+            if (!box || !msgEl) return;
+
+            msgEl.textContent = message;
+            box.classList.remove('translate-y-20', 'opacity-0');
+            box.classList.add('translate-y-0', 'opacity-100');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+                box.classList.remove('translate-y-0', 'opacity-100');
+            }, 3600);
+        }
+    </script>
+</body>
+</html>
